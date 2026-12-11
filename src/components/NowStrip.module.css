@@ -1,0 +1,108 @@
+.wrap {
+  container-type: inline-size;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 12px 18px;
+  min-height: 84px;
+  padding: 14px 14px 14px 22px;
+  border-radius: 12px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.dot {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hand);
+}
+
+/* The one moving thing on the page: the lessons are running. */
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--hand);
+  opacity: 0;
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.detail {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.big {
+  flex: none;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.go {
+  flex: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.go:hover {
+  background: var(--navy-deep);
+}
+
+.go:focus-visible {
+  outline-color: var(--hand);
+}
+
+@container (max-width: 430px) {
+  .strip {
+    flex-wrap: wrap;
+  }
+
+  .text {
+    flex-basis: calc(100% - 30px);
+  }
+
+  .big {
+    font-size: 30px;
+    margin-left: 30px;
+  }
+
+  .go {
+    margin-left: auto;
+  }
+}

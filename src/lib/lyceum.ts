@@ -17,6 +17,7 @@ export const LYCEUM = {
 export const NETWORK = {
   lyceums: 32,
   languages: 'казахском, русском, английском и турецком',
+  languageNames: ['казахский', 'русский', 'английский', 'турецкий'],
   examStageOne: 'математика-логика и грамотность чтения',
   graduates: { year: '2024–2025', grants: 1221, nazarbayev: 179 },
 };

@@ -1,48 +1,175 @@
-.page {
-  padding: 52px var(--page-x) 64px;
+/* Hero: navy copy on the left, the entrance photo on the right, an ornament band underneath. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+  min-height: clamp(560px, calc(100vh - 160px), 700px);
+  background: var(--navy);
+  color: #fff;
 }
 
-.intro {
-  max-width: 900px;
-  margin-bottom: 48px;
+.hero :focus-visible {
+  outline-color: var(--gold);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  padding: 56px 48px 44px var(--page-x);
 }
 
 .title {
-  font-size: clamp(38px, 4.6vw, 64px);
+  font-size: clamp(36px, 3.6vw, 52px);
   font-weight: 800;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-.kk {
-  margin-top: 14px;
-  font-size: 18px;
-  color: var(--soft);
+.nowrap {
+  white-space: nowrap;
+}
+
+.motto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 28px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.motto small {
+  max-width: 46ch;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--on-navy);
 }
 
 .lead {
-  max-width: 58ch;
-  margin-top: 24px;
-  font-size: 20px;
+  max-width: 44ch;
+  margin: 24px 0 36px;
+  font-size: 19px;
   line-height: 1.55;
 }
 
-.sheet {
-  padding: 34px 40px 28px;
+.copy > :last-child {
+  margin-top: auto;
+}
+
+.heroPhoto {
+  position: relative;
+  min-height: 360px;
+}
+
+.heroPhoto img,
+.figure img {
+  object-fit: cover;
+}
+
+.heroPhoto figcaption,
+.figure figcaption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgb(24 33 75 / 0.78);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.band {
+  padding: 4px 0 14px;
+  background: var(--navy);
+}
+
+/* Below the hero: photos, the school day, how to get in. */
+.page {
+  max-width: calc(1296px + 2 * var(--page-x));
+  margin: 0 auto;
+  padding: 72px var(--page-x) 88px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 26px;
+}
+
+.h2 {
+  font-size: clamp(26px, 2.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.credit {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  grid-template-rows: 270px auto;
+  gap: 16px;
+}
+
+.figure {
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+  border-radius: 14px;
+  background: var(--past);
+}
+
+.tall {
+  grid-row: span 2;
+}
+
+.facts {
+  grid-column: 2 / span 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  padding: 26px 28px;
   border-radius: 14px;
   background: var(--sheet);
   box-shadow: var(--sheet-shadow);
 }
 
-.sheetTitle {
-  font-size: clamp(24px, 2.2vw, 30px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.facts dt {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.facts dd {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.sheet {
+  margin-top: 80px;
+  padding: 36px 40px 30px;
+  border-radius: 14px;
+  background: var(--sheet);
+  box-shadow: var(--sheet-shadow);
 }
 
 .caption {
   max-width: 68ch;
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 17px;
   line-height: 1.6;
 }
@@ -52,7 +179,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 72px;
   max-width: 1120px;
-  margin-top: 60px;
+  margin-top: 72px;
 }
 
 .columns h2 {
@@ -67,34 +194,90 @@
   line-height: 1.6;
 }
 
-.graduates {
-  max-width: 40ch;
-  margin-top: 60px;
-  font-size: clamp(22px, 2.3vw, 31px);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+.columns a {
+  color: var(--navy);
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .sources {
   max-width: 80ch;
-  margin-top: 44px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   font-size: 14px;
   line-height: 1.55;
   color: var(--soft);
 }
 
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 300px 220px auto;
+  }
+
+  .tall {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+
+  .facts {
+    grid-column: span 2;
+  }
+}
+
 @media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .heroPhoto {
+    order: -1;
+    min-height: 0;
+    height: 56vw;
+  }
+
+  .copy {
+    padding: 32px var(--page-x) 28px;
+  }
+
+  .lead {
+    margin-bottom: 28px;
+  }
+
   .page {
-    padding-top: 32px;
+    padding-top: 48px;
   }
 
   .sheet {
+    margin-top: 56px;
     padding: 24px 18px 18px;
   }
 
   .columns {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 44px;
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .tall,
+  .facts {
+    grid-column: auto;
+  }
+
+  .figure {
+    min-height: 240px;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
