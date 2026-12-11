@@ -1,6 +1,6 @@
 .footer {
-  margin-top: calc(-1 * var(--overlap, 0px));
-  padding: calc(var(--overlap, 0px) + 48px) var(--page-x) 28px;
+  flex: 1 0 auto;
+  padding: 72px var(--page-x) 28px;
   border-top: 6px solid var(--panel-edge);
   background: var(--panel);
   color: var(--panel-ink);

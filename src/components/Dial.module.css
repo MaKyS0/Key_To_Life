@@ -1,0 +1,24 @@
+.clock {
+  width: var(--dial);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 14px #2c3b39,
+    0 0 0 15px #43534f,
+    0 26px 40px -12px rgba(31, 45, 43, 0.45);
+}
+
+.face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.numeral {
+  font-family: inherit;
+  font-size: 34px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--ink);
+}

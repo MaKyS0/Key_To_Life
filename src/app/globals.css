@@ -10,6 +10,7 @@
   --lunch: #f0bf3f;
   --lunch-past: #f6dc93;
   --etude: #8d94d6;
+  --etude-past: #cdd0ee;
   --hand: #cc2936;
   --page-x: clamp(20px, 5vw, 72px);
 }
@@ -39,7 +40,7 @@ body {
 }
 
 main {
-  flex: 1;
+  flex: none;
   position: relative;
   z-index: 1;
 }

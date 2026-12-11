@@ -68,7 +68,11 @@
 @media (max-width: 720px) {
   .header {
     padding-top: 18px;
-    gap: 12px 20px;
+    gap: 12px;
+  }
+
+  .mark {
+    font-size: 22px;
   }
 
   .nav {
@@ -78,6 +82,10 @@
   }
 
   .when {
-    font-size: 15px;
+    font-size: 14px;
+  }
+
+  .clock {
+    margin-left: 8px;
   }
 }
