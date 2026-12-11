@@ -91,7 +91,7 @@
   background: var(--navy-deep);
 }
 
-.go:focus-visible {
+.strip .go:focus-visible {
   outline-color: var(--hand);
 }
 
