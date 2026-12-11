@@ -19,7 +19,7 @@
 .period th,
 .period td {
   padding: 11px 0;
-  border-top: 1px solid #e4e9e5;
+  border-top: 1px solid var(--line);
 }
 
 .period th {
@@ -60,7 +60,7 @@
 
 .gap.big td {
   padding: 8px 0 8px 22px;
-  background: #e9f1ec;
+  background: var(--tint);
   color: var(--ink);
   font-weight: 500;
 }
@@ -70,8 +70,8 @@
   margin-left: 10px;
   padding: 2px 7px;
   border-radius: 6px;
-  background: #ecebf8;
-  color: #4e5394;
+  background: var(--etude-past);
+  color: var(--navy);
   font-size: 13px;
   font-weight: 500;
   vertical-align: 2px;
@@ -91,11 +91,11 @@
 
 .period.now th,
 .period.now td {
-  background: #fdf1f1;
+  background: var(--hand-tint);
 }
 
 .gap.now td {
-  background: #fdf1f1;
+  background: var(--hand-tint);
   color: var(--ink);
 }
 

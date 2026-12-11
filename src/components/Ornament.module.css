@@ -1,0 +1,8 @@
+/* One 56×28 tile: a stem that splits into two curled horns, on a base line. Colour comes from the background. */
+.band {
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28'%3E%3Cpath d='M28 26V14C28 6 20 3 15 6C10 9 12 16 17 15C20 14.4 20 10.5 17.5 10.5M28 14C28 6 36 3 41 6C46 9 44 16 39 15C36 14.4 36 10.5 38.5 10.5M0 26H56' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  height: 28px;
+  background: var(--gold);
+  -webkit-mask: var(--tile) repeat-x center / 56px 28px;
+  mask: var(--tile) repeat-x center / 56px 28px;
+}

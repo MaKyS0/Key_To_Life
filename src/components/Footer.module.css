@@ -1,13 +1,16 @@
 .footer {
   flex: 1 0 auto;
-  padding: 72px var(--page-x) 28px;
-  border-top: 6px solid var(--panel-edge);
-  background: var(--panel);
-  color: var(--panel-ink);
+  padding-top: 18px;
+  background: var(--navy-deep);
+  color: var(--on-navy);
 }
 
-.plain {
-  padding-top: 30px;
+.footer :focus-visible {
+  outline-color: var(--gold);
+}
+
+.inner {
+  padding: 28px var(--page-x) 32px;
 }
 
 .row {
@@ -16,6 +19,9 @@
   align-items: center;
   justify-content: flex-end;
   gap: 20px 28px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--navy-line);
 }
 
 .legend {
@@ -37,14 +43,42 @@
   width: 14px;
   height: 14px;
   border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.place b {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.place a {
+  align-self: flex-start;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.place a:hover {
+  text-decoration: underline;
 }
 
 .credit {
-  margin-top: 36px;
   font-size: 14px;
-  color: #3b5952;
-}
-
-.plain .credit {
-  margin-top: 0;
+  color: var(--on-navy-soft);
 }

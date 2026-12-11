@@ -2,15 +2,34 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 56px;
-  padding: 30px var(--page-x) 0;
+  gap: 16px 48px;
+  padding: 20px var(--page-x);
+  background: var(--navy);
+  color: #fff;
+}
+
+.header :focus-visible {
+  outline-color: var(--gold);
 }
 
 .mark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.name {
   font-size: 26px;
   font-weight: 800;
+  line-height: 1.1;
   letter-spacing: -0.01em;
-  text-decoration: none;
+}
+
+.sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gold);
 }
 
 .nav {
@@ -24,23 +43,21 @@
 .tab {
   padding: 9px 16px;
   border-radius: 999px;
-  color: var(--soft);
   text-decoration: none;
 }
 
 .tab:hover {
-  color: var(--ink);
-  background: #e6ebe7;
+  background: rgb(255 255 255 / 0.1);
 }
 
 .tab[aria-current='page'] {
-  background: var(--ink);
-  color: var(--wall);
+  background: #fff;
+  color: var(--navy);
 }
 
 .soon {
   padding: 9px 16px;
-  color: #93a29e;
+  color: var(--on-navy-soft);
   cursor: default;
 }
 
@@ -48,8 +65,8 @@
   margin-left: 6px;
   padding: 2px 7px;
   border-radius: 6px;
-  background: #e3e8e4;
-  color: var(--soft);
+  background: var(--navy-line);
+  color: var(--on-navy);
   font-size: 13px;
 }
 
@@ -57,29 +74,40 @@
   margin-left: auto;
   min-height: 1.5em;
   font-size: 17px;
-  color: var(--soft);
+  color: var(--on-navy);
 }
 
 .clock {
   margin-left: 12px;
-  color: var(--ink);
+  color: #fff;
   font-weight: 600;
 }
 
 @media (max-width: 720px) {
   .header {
-    padding-top: 18px;
-    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 12px;
+    gap: 10px;
   }
 
-  .mark {
+  .name {
     font-size: 22px;
+  }
+
+  .sub {
+    font-size: 12px;
   }
 
   .nav {
     order: 3;
     width: 100%;
-    margin-left: -16px;
+    margin-left: -12px;
+    font-size: 16px;
+  }
+
+  .tab,
+  .soon {
+    padding: 8px 12px;
   }
 
   .when {

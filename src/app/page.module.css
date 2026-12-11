@@ -30,10 +30,8 @@
 .sheet {
   padding: 34px 40px 28px;
   border-radius: 14px;
-  background: #fff;
-  box-shadow:
-    0 0 0 1px #dfe6e1,
-    0 22px 40px -24px rgba(31, 45, 43, 0.45);
+  background: var(--sheet);
+  box-shadow: var(--sheet-shadow);
 }
 
 .sheetTitle {

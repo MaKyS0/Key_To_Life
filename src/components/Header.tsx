@@ -17,7 +17,8 @@ export function Header() {
   return (
     <header className={s.header}>
       <Link href="/" className={s.mark}>
-        Қоңырау
+        <span className={s.name}>Қоңырау</span>
+        <span className={s.sub}>лицей «Білім-инновация», Костанай</span>
       </Link>
       <nav className={s.nav} aria-label="Разделы">
         {TABS.map((t) => (

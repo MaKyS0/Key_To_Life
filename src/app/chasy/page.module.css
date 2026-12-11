@@ -4,12 +4,7 @@
   grid-template-columns: var(--dial) minmax(0, 1fr);
   gap: clamp(40px, 5vw, 72px);
   align-items: start;
-  padding: 34px var(--page-x) 0 calc(var(--page-x) + 24px);
-}
-
-/* The clock hangs low enough to overlap the green panel below. */
-.home > :first-child {
-  margin-bottom: -44px;
+  padding: 40px var(--page-x) 72px calc(var(--page-x) + 24px);
 }
 
 @media (max-width: 900px) {
@@ -18,12 +13,12 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 8px;
-    padding: 36px var(--page-x) 0;
+    padding: 36px var(--page-x) 56px;
   }
 
   .home > :first-child {
     order: 2;
-    margin: 40px 0 -44px;
+    margin-top: 40px;
   }
 
   .home > :last-child {

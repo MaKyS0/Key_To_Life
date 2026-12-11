@@ -8,14 +8,14 @@
 .legend {
   float: left;
   font-size: 16px;
-  color: var(--panel-ink);
+  color: var(--on-navy);
 }
 
 .options {
   display: flex;
   padding: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgb(255 255 255 / 0.1);
 }
 
 .option {
@@ -36,14 +36,15 @@
   border-radius: 999px;
   font-size: 16px;
   font-weight: 500;
-}
-
-.option input:checked + span {
-  background: var(--ink);
   color: #fff;
 }
 
+.option input:checked + span {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
 .option input:focus-visible + span {
-  outline: 3px solid var(--hand);
+  outline: 3px solid var(--gold);
   outline-offset: 2px;
 }

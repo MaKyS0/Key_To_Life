@@ -1,17 +1,27 @@
 :root {
-  --wall: #f3f5f1;
-  --panel: #a8cdbd;
-  --panel-edge: #8fbaa8;
-  --panel-ink: #24403a;
-  --ink: #1f2d2b;
-  --soft: #5d6d69;
-  --lesson: #2f4a47;
-  --past: #c4d1cd;
-  --lunch: #f0bf3f;
-  --lunch-past: #f6dc93;
-  --etude: #8d94d6;
-  --etude-past: #cdd0ee;
+  /* Colours of the «Білім-инновация» logo: navy ground, gold ornament. Roles: DESIGN.md. */
+  --navy: #1f2a5c;
+  --navy-deep: #18214b;
+  --navy-line: #34407a;
+  --gold: #cab391;
+  --gold-ink: #7a6334;
+  --on-navy: #c3cae0;
+  --on-navy-soft: #959fc4;
+  --stone: #eef0f4;
+  --tint: #eef0f6;
+  --sheet: #fff;
+  --line: #dde1ea;
+  --ink: #18203f;
+  --soft: #5a6180;
   --hand: #cc2936;
+  --hand-tint: #fbeef0;
+  --lesson: var(--navy);
+  --past: #d3d8e6;
+  --lunch: #d9b45a;
+  --lunch-past: #ecdcb4;
+  --etude: #8eb1dc;
+  --etude-past: #d3e1f2;
+  --sheet-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgb(24 32 63 / 0.35);
   --page-x: clamp(20px, 5vw, 72px);
 }
 
@@ -24,14 +34,14 @@
 }
 
 html {
-  background: var(--panel);
+  background: var(--navy-deep);
 }
 
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--wall);
+  background: var(--stone);
   color: var(--ink);
   font-family: 'Geologica', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
