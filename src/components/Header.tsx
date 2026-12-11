@@ -1,19 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useSelectedLayoutSegment } from 'next/navigation';
 import { formatDateRu, formatTime } from '@/lib/format';
 import { lyceumMoment } from '@/lib/time';
 import { useLive } from './LiveProvider';
 import s from './Header.module.css';
 
+// segment: the route below the root layout; null is the home page.
+// Read from the route tree, not the URL: Vercel regenerates "/" as "/index".
 const TABS = [
-  { href: '/', label: 'Главная' },
-  { href: '/zvonki', label: 'Звонки' },
+  { href: '/', segment: null, label: 'Главная' },
+  { href: '/zvonki', segment: 'zvonki', label: 'Звонки' },
 ];
 
 export function Header() {
-  const path = usePathname();
+  const segment = useSelectedLayoutSegment();
   const { now } = useLive();
   const moment = now === null ? null : lyceumMoment(now);
 
@@ -24,7 +26,7 @@ export function Header() {
       </Link>
       <nav className={s.nav} aria-label="Разделы">
         {TABS.map((t) => (
-          <Link key={t.href} href={t.href} className={s.tab} aria-current={path === t.href ? 'page' : undefined}>
+          <Link key={t.href} href={t.href} className={s.tab} aria-current={segment === t.segment ? 'page' : undefined}>
             {t.label}
           </Link>
         ))}

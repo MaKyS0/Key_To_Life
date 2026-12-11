@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { useSelectedLayoutSegment } from 'next/navigation';
 import { ShiftSwitch } from './ShiftSwitch';
 import s from './Footer.module.css';
 
@@ -12,7 +12,8 @@ const LEGEND = [
 ];
 
 export function Footer() {
-  const isHome = usePathname() === '/';
+  // The route tree, not the URL: Vercel regenerates "/" as "/index".
+  const isHome = useSelectedLayoutSegment() === null;
   return (
     <footer className={s.footer}>
       <div className={s.row}>
