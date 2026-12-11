@@ -1,0 +1,42 @@
+.footer {
+  margin-top: calc(-1 * var(--overlap, 0px));
+  padding: calc(var(--overlap, 0px) + 48px) var(--page-x) 28px;
+  border-top: 6px solid var(--panel-edge);
+  background: var(--panel);
+  color: var(--panel-ink);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px 28px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-right: auto;
+  list-style: none;
+  font-size: 16px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.credit {
+  margin-top: 36px;
+  font-size: 14px;
+  color: #3b5952;
+}

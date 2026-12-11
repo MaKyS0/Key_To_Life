@@ -1,0 +1,83 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 56px;
+  padding: 30px var(--page-x) 0;
+}
+
+.mark {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.tab:hover {
+  color: var(--ink);
+  background: #e6ebe7;
+}
+
+.tab[aria-current='page'] {
+  background: var(--ink);
+  color: var(--wall);
+}
+
+.soon {
+  padding: 9px 16px;
+  color: #93a29e;
+  cursor: default;
+}
+
+.soon small {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #e3e8e4;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.when {
+  margin-left: auto;
+  min-height: 1.5em;
+  font-size: 17px;
+  color: var(--soft);
+}
+
+.clock {
+  margin-left: 12px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .header {
+    padding-top: 18px;
+    gap: 12px 20px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: -16px;
+  }
+
+  .when {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,49 @@
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+}
+
+.legend {
+  float: left;
+  font-size: 16px;
+  color: var(--panel-ink);
+}
+
+.options {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.option input:checked + span {
+  background: var(--ink);
+  color: #fff;
+}
+
+.option input:focus-visible + span {
+  outline: 3px solid var(--hand);
+  outline-offset: 2px;
+}

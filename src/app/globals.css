@@ -1,1 +1,73 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --wall: #f3f5f1;
+  --panel: #a8cdbd;
+  --panel-edge: #8fbaa8;
+  --panel-ink: #24403a;
+  --ink: #1f2d2b;
+  --soft: #5d6d69;
+  --lesson: #2f4a47;
+  --past: #c4d1cd;
+  --lunch: #f0bf3f;
+  --lunch-past: #f6dc93;
+  --etude: #8d94d6;
+  --hand: #cc2936;
+  --page-x: clamp(20px, 5vw, 72px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--panel);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: 'Geologica', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--hand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
