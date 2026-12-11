@@ -64,3 +64,11 @@ export function offDayTitle(day: Extract<DayInfo, { type: 'off' }>): string {
   if (day.reason === 'vacation') return day.title ? `Сейчас ${day.title.charAt(0).toLowerCase()}${day.title.slice(1)}` : 'Сейчас каникулы';
   return 'Сегодня выходной';
 }
+
+/** '1 урок', '2 урока', '5 уроков'. */
+export function plural(n: number, one: string, few: string, many: string): string {
+  const tens = n % 100;
+  const units = n % 10;
+  const word = tens >= 11 && tens <= 14 ? many : units === 1 ? one : units >= 2 && units <= 4 ? few : many;
+  return `${n} ${word}`;
+}

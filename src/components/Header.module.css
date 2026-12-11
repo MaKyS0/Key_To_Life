@@ -15,7 +15,8 @@
 
 .nav {
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px 6px;
   font-size: 17px;
   font-weight: 500;
 }

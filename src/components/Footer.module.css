@@ -6,6 +6,10 @@
   color: var(--panel-ink);
 }
 
+.plain {
+  padding-top: 30px;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -39,4 +43,8 @@
   margin-top: 36px;
   font-size: 14px;
   color: #3b5952;
+}
+
+.plain .credit {
+  margin-top: 0;
 }

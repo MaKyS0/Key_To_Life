@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Қоңырау
 
-## Getting Started
+Сайт лицея-интерната «Білім-инновация» в Костанае: живые часы с отсчётом до звонка, расписание звонков, страницы о лицее и контакты. Неофициальный проект учеников.
 
-First, run the development server:
+Сайт: https://key-to-life-up8w.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Страницы
+
+| Адрес | Что там |
+|---|---|
+| `/` Главная | Настенные часы с сегодняшними уроками на циферблате и отсчёт до звонка. Обновляются каждую секунду. |
+| `/zvonki` Звонки | Таблица звонков с подсветкой текущего урока, ближайшие праздники и каникулы. |
+| `/o-litsee` О лицее | О лицее и сети «Білім-инновация», лента учебного дня с меткой «сейчас», поступление. |
+| `/kontakty` Контакты | Адрес, телефон, карта и полезные ссылки. |
+
+Живой модуль: часы на Главной, отсчёт в заголовке вкладки, подсветка урока в «Звонках» и метка на ленте дня. Всё работает от одного «тика» раз в секунду (`LiveProvider`). Время всегда казахстанское (UTC+5), даже если на компьютере стоит другой пояс. Смену обеда (12:15 или 13:00) сайт запоминает в браузере.
+
+## Как устроен код
+
+```
+src/
+  app/                 страницы (Next.js App Router), у каждой свой page.module.css
+    layout.tsx         общий каркас: шапка, подвал, загрузка расписания
+    page.tsx           Главная
+    zvonki/  o-litsee/  kontakty/
+  components/          части интерфейса, каждая со своим .module.css
+    LiveProvider.tsx   «тик» раз в секунду, смена обеда, текущее состояние
+    Dial.tsx           циферблат
+    NowPanel.tsx       что идёт сейчас и сколько осталось
+    BellTable.tsx      таблица звонков
+    DayRibbon.tsx      лента учебного дня
+    Header.tsx  Footer.tsx  ShiftSwitch.tsx  UpcomingDays.tsx  LunchNote.tsx
+  lib/                 логика без интерфейса; рядом тесты *.test.ts
+    time.ts            время лицея (UTC+5)
+    schedule.ts        звонки, особые дни, план дня
+    status.ts          что сейчас: урок, перемена, обед, выходной
+    dial.ts            дуги и стрелки циферблата
+    day.ts             факты об учебном дне и раскладка ленты
+    format.ts          форматирование времени, дат, склонения
+    data.ts            загрузка из Supabase с запасной копией
+    fallback.ts        встроенная копия расписания
+    lyceum.ts          факты о лицее с источниками
+supabase/migrations/   таблицы и начальные данные
+scripts/shots.mjs      скриншоты сайта в заданные моменты времени
+docs/superpowers/      дизайн-документы и план
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Данные
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Звонки, праздники и каникулы хранятся в Supabase (таблицы `schedules`, `periods`, `special_days`) и меняются в панели Supabase без правки кода. Сайт перечитывает их раз в минуту. Если база недоступна, сайт берёт встроенную копию из `src/lib/fallback.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Факты о лицее взяты с [bil.edu.kz](https://bil.edu.kz/) и [aybilim.edupage.org](https://aybilim.edupage.org/) и собраны в `src/lib/lyceum.ts`.
 
-## Learn More
+## Запуск
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+cp .env.example .env.local   # SUPABASE_URL и SUPABASE_PUBLISHABLE_KEY; без них сайт работает на встроенной копии
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm test        # тесты логики (Vitest)
+npm run lint
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Выкладка: Vercel собирает ветку `main` автоматически.

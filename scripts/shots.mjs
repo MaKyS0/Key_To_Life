@@ -11,12 +11,12 @@ const base = process.argv[3] ?? 'http://localhost:3000';
 mkdirSync(out, { recursive: true });
 
 const MOMENTS = [
-  ['fri-1143', '2026-12-11T11:43:27+05:00', ['/', '/zvonki']],
+  ['fri-1143', '2026-12-11T11:43:27+05:00', ['/', '/zvonki', '/o-litsee', '/kontakty']],
   ['fri-0916', '2026-12-11T09:16:00+05:00', ['/']],
   ['fri-1310', '2026-12-11T13:10:00+05:00', ['/']],
   ['thu-1800', '2026-12-10T18:00:00+05:00', ['/']],
   ['holiday-1216', '2026-12-16T10:00:00+05:00', ['/']],
-  ['sat-1226', '2026-12-26T10:00:00+05:00', ['/']],
+  ['sat-1226', '2026-12-26T10:00:00+05:00', ['/', '/o-litsee']],
   ['vacation-0105', '2027-01-05T10:00:00+05:00', ['/']],
 ];
 const SIZES = [
@@ -38,7 +38,7 @@ for (const [name, iso, paths] of MOMENTS) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(400);
       const file = `${out}/${name}${path === '/' ? '' : path.replaceAll('/', '-')}-${sizeName}.png`;
-      await page.screenshot({ path: file, fullPage: sizeName === 'phone' });
+      await page.screenshot({ path: file, fullPage: sizeName === 'phone' || path === '/o-litsee' });
       await context.close();
     }
   }

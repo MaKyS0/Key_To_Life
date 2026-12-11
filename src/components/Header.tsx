@@ -12,6 +12,8 @@ import s from './Header.module.css';
 const TABS = [
   { href: '/', segment: null, label: 'Главная' },
   { href: '/zvonki', segment: 'zvonki', label: 'Звонки' },
+  { href: '/o-litsee', segment: 'o-litsee', label: 'О лицее' },
+  { href: '/kontakty', segment: 'kontakty', label: 'Контакты' },
 ];
 
 export function Header() {

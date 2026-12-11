@@ -13,22 +13,29 @@ const LEGEND = [
 
 export function Footer() {
   // The route tree, not the URL: Vercel regenerates "/" as "/index".
-  const isHome = useSelectedLayoutSegment() === null;
+  const segment = useSelectedLayoutSegment();
+  const isHome = segment === null;
+  // The lunch shift changes only the clock and the bell table.
+  const hasShift = isHome || segment === 'zvonki';
+  // Pages whose last block does not sit on the panel get a lower panel.
+  const plain = segment === 'o-litsee';
   return (
-    <footer className={s.footer}>
-      <div className={s.row}>
-        {isHome && (
-          <ul className={s.legend} aria-label="Цвета на часах">
-            {LEGEND.map((l) => (
-              <li key={l.label}>
-                <i style={{ background: l.color }} />
-                {l.label}
-              </li>
-            ))}
-          </ul>
-        )}
-        <ShiftSwitch />
-      </div>
+    <footer className={plain ? `${s.footer} ${s.plain}` : s.footer}>
+      {hasShift && (
+        <div className={s.row}>
+          {isHome && (
+            <ul className={s.legend} aria-label="Цвета на часах">
+              {LEGEND.map((l) => (
+                <li key={l.label}>
+                  <i style={{ background: l.color }} />
+                  {l.label}
+                </li>
+              ))}
+            </ul>
+          )}
+          <ShiftSwitch />
+        </div>
+      )}
       <p className={s.credit}>Неофициальный проект учеников БИЛ</p>
     </footer>
   );

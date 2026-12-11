@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest';
-import { formatCountdown, formatDateRu, formatDuration, formatTime, formatDayRange, offDayTitle, weekdaysTag } from './format';
+import { formatCountdown, formatDateRu, formatDuration, formatTime, formatDayRange, offDayTitle, plural, weekdaysTag } from './format';
 
 describe('formatCountdown', () => {
   it('shows minutes and seconds', () => expect(formatCountdown(1593)).toBe('26:33'));
@@ -56,5 +56,15 @@ describe('offDayTitle', () => {
 
   test('a vacation reads as one phrase, without repeating the word', () => {
     expect(offDayTitle({ type: 'off', reason: 'vacation', title: 'Зимние каникулы' })).toBe('Сейчас зимние каникулы');
+  });
+});
+
+describe('plural', () => {
+  const lessons = (n: number) => plural(n, 'урок', 'урока', 'уроков');
+  it('picks the Russian form for the number', () => {
+    expect([1, 2, 4, 5, 9, 11, 12, 14, 21, 22, 25, 111].map(lessons)).toEqual([
+      '1 урок', '2 урока', '4 урока', '5 уроков', '9 уроков', '11 уроков',
+      '12 уроков', '14 уроков', '21 урок', '22 урока', '25 уроков', '111 уроков',
+    ]);
   });
 });
