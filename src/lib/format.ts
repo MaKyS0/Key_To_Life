@@ -36,3 +36,23 @@ export function formatDateRu(date: string): string {
   return `${WEEKDAYS[weekdayOf(date) - 1]}, ${d} ${MONTHS[m - 1]}`;
 }
 
+
+const SHORT_WEEKDAYS = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+
+/** Days a period runs on, when that is not the usual Monday–Friday: 'пн–чт', 'пн, ср'. */
+export function weekdaysTag(weekdays: number[]): string | null {
+  const days = [...weekdays].sort((a, b) => a - b);
+  if (days.join() === '1,2,3,4,5') return null;
+  const run = days.every((d, i) => i === 0 || d === days[i - 1] + 1);
+  if (run && days.length > 2) return `${SHORT_WEEKDAYS[days[0] - 1]}–${SHORT_WEEKDAYS[days[days.length - 1] - 1]}`;
+  return days.map((d) => SHORT_WEEKDAYS[d - 1]).join(', ');
+}
+
+/** '16 декабря', '22–28 марта', '28 декабря – 10 января'. */
+export function formatDayRange(startsOn: string, endsOn: string): string {
+  const [, m1, d1] = startsOn.split('-').map(Number);
+  const [, m2, d2] = endsOn.split('-').map(Number);
+  if (startsOn === endsOn) return `${d1} ${MONTHS[m1 - 1]}`;
+  if (startsOn.slice(0, 7) === endsOn.slice(0, 7)) return `${d1}–${d2} ${MONTHS[m1 - 1]}`;
+  return `${d1} ${MONTHS[m1 - 1]} – ${d2} ${MONTHS[m2 - 1]}`;
+}

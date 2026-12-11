@@ -1,0 +1,36 @@
+.list {
+  display: grid;
+  gap: 22px;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  gap: 2px;
+}
+
+.date {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 18px;
+}
+
+.meta {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.ongoing .date {
+  color: var(--hand);
+}
+
+.placeholder {
+  min-height: 420px;
+}
+
+.empty {
+  color: var(--soft);
+}

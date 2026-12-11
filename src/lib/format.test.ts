@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { formatCountdown, formatDateRu, formatDuration, formatTime } from './format';
+import { describe, expect, it, test } from 'vitest';
+import { formatCountdown, formatDateRu, formatDuration, formatTime, formatDayRange, weekdaysTag } from './format';
 
 describe('formatCountdown', () => {
   it('shows minutes and seconds', () => expect(formatCountdown(1593)).toBe('26:33'));
@@ -17,4 +17,30 @@ describe('formatDuration', () => {
 describe('dates and times', () => {
   it('formats a clock time', () => expect(formatTime(30000)).toBe('08:20'));
   it('formats a Russian date', () => expect(formatDateRu('2026-12-11')).toBe('пятница, 11 декабря'));
+});
+
+describe('weekdaysTag', () => {
+  test('no tag for the whole school week', () => {
+    expect(weekdaysTag([1, 2, 3, 4, 5])).toBeNull();
+  });
+
+  test('a run of days becomes a range, others a list', () => {
+    expect(weekdaysTag([1, 2, 3, 4])).toBe('пн–чт');
+    expect(weekdaysTag([1, 3])).toBe('пн, ср');
+    expect(weekdaysTag([6])).toBe('сб');
+  });
+});
+
+describe('formatDayRange', () => {
+  test('one day', () => {
+    expect(formatDayRange('2026-12-16', '2026-12-16')).toBe('16 декабря');
+  });
+
+  test('within a month', () => {
+    expect(formatDayRange('2027-03-22', '2027-03-28')).toBe('22–28 марта');
+  });
+
+  test('across months and years', () => {
+    expect(formatDayRange('2026-12-28', '2027-01-10')).toBe('28 декабря – 10 января');
+  });
 });
