@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { formatCountdown, formatDateRu, formatDuration, formatTime } from '@/lib/format';
+import { formatCountdown, formatDateRu, formatDuration, formatTime, offDayTitle } from '@/lib/format';
 import { dayPlan, type Segment } from '@/lib/schedule';
 import type { NextSchoolDay, Status } from '@/lib/status';
 import { lyceumMoment } from '@/lib/time';
@@ -98,16 +98,14 @@ function viewOf(status: Status, seconds: number, todayPlan: Segment[]): View {
         under: status.next ? firstBell(status.next) : null,
         facts: [],
       };
-    case 'off': {
-      const title = status.day.reason === 'weekend' ? 'Сегодня выходной' : `Сегодня ${status.day.reason === 'holiday' ? 'праздник' : 'каникулы'}: ${status.day.title}`;
+    case 'off':
       return {
-        title,
+        title: offDayTitle(status.day),
         big: status.next ? formatDuration(status.next.secondsLeft) : 'Отдыхаем',
         long: true,
         under: firstBell(status.next),
         facts: [],
       };
-    }
   }
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest';
-import { formatCountdown, formatDateRu, formatDuration, formatTime, formatDayRange, weekdaysTag } from './format';
+import { formatCountdown, formatDateRu, formatDuration, formatTime, formatDayRange, offDayTitle, weekdaysTag } from './format';
 
 describe('formatCountdown', () => {
   it('shows minutes and seconds', () => expect(formatCountdown(1593)).toBe('26:33'));
@@ -42,5 +42,19 @@ describe('formatDayRange', () => {
 
   test('across months and years', () => {
     expect(formatDayRange('2026-12-28', '2027-01-10')).toBe('28 декабря – 10 января');
+  });
+});
+
+describe('offDayTitle', () => {
+  test('weekend', () => {
+    expect(offDayTitle({ type: 'off', reason: 'weekend', title: null })).toBe('Сегодня выходной');
+  });
+
+  test('a holiday is named', () => {
+    expect(offDayTitle({ type: 'off', reason: 'holiday', title: 'День Независимости' })).toBe('Сегодня праздник: День Независимости');
+  });
+
+  test('a vacation reads as one phrase, without repeating the word', () => {
+    expect(offDayTitle({ type: 'off', reason: 'vacation', title: 'Зимние каникулы' })).toBe('Сейчас зимние каникулы');
   });
 });

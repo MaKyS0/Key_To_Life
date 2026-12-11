@@ -71,10 +71,27 @@ async function fetchFromSupabase(): Promise<Rows> {
   };
 }
 
-/** Reads the schedule from Supabase; any failure returns the built-in copy. */
-export async function getScheduleData(fetchRows: () => Promise<Rows> = fetchFromSupabase): Promise<ScheduleData> {
+const TIMEOUT_MS = 8000;
+
+async function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Supabase did not answer in ${ms} ms`)), ms);
+  });
   try {
-    const rows = await fetchRows();
+    return await Promise.race([work, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Reads the schedule from Supabase; any failure or a hung request returns the built-in copy. */
+export async function getScheduleData(
+  fetchRows: () => Promise<Rows> = fetchFromSupabase,
+  timeoutMs = TIMEOUT_MS,
+): Promise<ScheduleData> {
+  try {
+    const rows = await withTimeout(fetchRows(), timeoutMs);
     if (rows.periods.length === 0) throw new Error('No periods in the database');
     return mapRows(rows);
   } catch (e) {

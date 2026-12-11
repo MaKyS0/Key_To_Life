@@ -47,6 +47,10 @@ describe('getScheduleData', () => {
     expect(await getScheduleData(async () => ({ ...rows, periods: [] }))).toBe(FALLBACK_DATA);
   });
 
+  it('falls back when the database does not answer in time', async () => {
+    expect(await getScheduleData(() => new Promise<Rows>(() => {}), 20)).toBe(FALLBACK_DATA);
+  });
+
   it('falls back when Supabase is not configured', async () => {
     expect(await getScheduleData()).toBe(FALLBACK_DATA);
   });

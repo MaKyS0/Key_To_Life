@@ -1,3 +1,4 @@
+import type { DayInfo } from './schedule';
 import { weekdayOf } from './time';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -55,4 +56,11 @@ export function formatDayRange(startsOn: string, endsOn: string): string {
   if (startsOn === endsOn) return `${d1} ${MONTHS[m1 - 1]}`;
   if (startsOn.slice(0, 7) === endsOn.slice(0, 7)) return `${d1}–${d2} ${MONTHS[m1 - 1]}`;
   return `${d1} ${MONTHS[m1 - 1]} – ${d2} ${MONTHS[m2 - 1]}`;
+}
+
+/** Heading for a day without lessons: 'Сегодня выходной', 'Сегодня праздник: …', 'Сейчас зимние каникулы'. */
+export function offDayTitle(day: Extract<DayInfo, { type: 'off' }>): string {
+  if (day.reason === 'holiday' && day.title) return `Сегодня праздник: ${day.title}`;
+  if (day.reason === 'vacation') return day.title ? `Сейчас ${day.title.charAt(0).toLowerCase()}${day.title.slice(1)}` : 'Сейчас каникулы';
+  return 'Сегодня выходной';
 }
