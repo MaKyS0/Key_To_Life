@@ -3,18 +3,11 @@
 import Link from 'next/link';
 import { useSelectedLayoutSegment } from 'next/navigation';
 import { formatDateRu, formatTime } from '@/lib/format';
+import { TABS } from '@/lib/nav';
 import { lyceumMoment } from '@/lib/time';
 import { useLive } from './LiveProvider';
 import s from './Header.module.css';
 
-// segment: the route below the root layout; null is the home page.
-// Read from the route tree, not the URL: Vercel regenerates "/" as "/index".
-const TABS = [
-  { href: '/', segment: null, label: 'Главная' },
-  { href: '/zvonki', segment: 'zvonki', label: 'Звонки' },
-  { href: '/o-litsee', segment: 'o-litsee', label: 'О лицее' },
-  { href: '/kontakty', segment: 'kontakty', label: 'Контакты' },
-];
 
 export function Header() {
   const segment = useSelectedLayoutSegment();

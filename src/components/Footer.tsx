@@ -1,6 +1,7 @@
 'use client';
 
 import { useSelectedLayoutSegment } from 'next/navigation';
+import { footerParts } from '@/lib/nav';
 import { ShiftSwitch } from './ShiftSwitch';
 import s from './Footer.module.css';
 
@@ -13,17 +14,14 @@ const LEGEND = [
 
 export function Footer() {
   // The route tree, not the URL: Vercel regenerates "/" as "/index".
-  const segment = useSelectedLayoutSegment();
-  const isHome = segment === null;
-  // The lunch shift changes only the clock and the bell table.
-  const hasShift = isHome || segment === 'zvonki';
+  const parts = footerParts(useSelectedLayoutSegment());
   // Pages whose last block does not sit on the panel get a lower panel.
-  const plain = segment === 'o-litsee';
+  const plain = !parts.shift;
   return (
     <footer className={plain ? `${s.footer} ${s.plain}` : s.footer}>
-      {hasShift && (
+      {parts.shift && (
         <div className={s.row}>
-          {isHome && (
+          {parts.legend && (
             <ul className={s.legend} aria-label="Цвета на часах">
               {LEGEND.map((l) => (
                 <li key={l.label}>
