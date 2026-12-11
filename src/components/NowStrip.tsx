@@ -28,7 +28,7 @@ export function NowStrip() {
           <p className={s.detail}>{line.detail}</p>
         </div>
         {line.big && (
-          <p role="timer" className={s.big}>
+          <p role="timer" className={line.live ? s.big : `${s.big} ${s.quiet}`}>
             {line.big}
           </p>
         )}

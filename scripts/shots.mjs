@@ -11,16 +11,17 @@ const base = process.argv[3] ?? 'http://localhost:3000';
 mkdirSync(out, { recursive: true });
 
 const MOMENTS = [
-  ['fri-1143', '2026-12-11T11:43:27+05:00', ['/', '/zvonki', '/o-litsee', '/kontakty']],
-  ['fri-0916', '2026-12-11T09:16:00+05:00', ['/']],
-  ['fri-1310', '2026-12-11T13:10:00+05:00', ['/']],
-  ['thu-1800', '2026-12-10T18:00:00+05:00', ['/']],
-  ['holiday-1216', '2026-12-16T10:00:00+05:00', ['/']],
-  ['sat-1226', '2026-12-26T10:00:00+05:00', ['/', '/o-litsee']],
-  ['vacation-0105', '2027-01-05T10:00:00+05:00', ['/']],
+  ['fri-1143', '2026-12-11T11:43:27+05:00', ['/', '/chasy', '/zvonki', '/kontakty']],
+  ['fri-0916', '2026-12-11T09:16:00+05:00', ['/chasy']],
+  ['fri-1310', '2026-12-11T13:10:00+05:00', ['/', '/chasy']],
+  ['thu-1800', '2026-12-10T18:00:00+05:00', ['/', '/chasy']],
+  ['holiday-1216', '2026-12-16T10:00:00+05:00', ['/', '/chasy']],
+  ['sat-1226', '2026-12-26T10:00:00+05:00', ['/', '/chasy']],
+  ['vacation-0105', '2027-01-05T10:00:00+05:00', ['/', '/chasy']],
 ];
 const SIZES = [
   ['desktop', { width: 1440, height: 900 }],
+  ['tablet', { width: 768, height: 1024 }],
   ['phone', { width: 390, height: 844 }],
 ];
 
@@ -37,12 +38,14 @@ for (const [name, iso, paths] of MOMENTS) {
       await page.goto(base + path);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(400);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (overflow > 0) errors.push(`${name} ${path} ${sizeName}: page scrolls sideways by ${overflow}px`);
       const file = `${out}/${name}${path === '/' ? '' : path.replaceAll('/', '-')}-${sizeName}.png`;
-      await page.screenshot({ path: file, fullPage: sizeName === 'phone' || path === '/o-litsee' });
+      await page.screenshot({ path: file, fullPage: sizeName !== 'desktop' || path === '/' });
       await context.close();
     }
   }
 }
 await browser.close();
-console.log(errors.length ? `console errors:\n${errors.join('\n')}` : 'console errors: 0');
+console.log(errors.length ? `problems:\n${errors.join('\n')}` : 'problems: 0 (no console errors, no sideways scroll)');
 process.exit(errors.length ? 1 : 0);

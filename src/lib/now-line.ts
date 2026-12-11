@@ -28,7 +28,10 @@ function detail(seg: Segment, next: Segment | null): string {
 function nextDay(next: NextSchoolDay | null): Pick<NowLine, 'detail' | 'big'> {
   if (!next) return { detail: 'Следующий учебный день пока не известен', big: null };
   const bell = formatTime(lyceumMoment(next.startsAtMs).seconds);
-  return { detail: `${formatDateRu(next.date)}, первый звонок в ${bell}`, big: formatDuration(next.secondsLeft) };
+  return {
+    detail: `${formatDateRu(next.date)}, первый звонок в ${bell}`,
+    big: `через ${formatDuration(next.secondsLeft)}`,
+  };
 }
 
 export function nowLine(status: Status): NowLine {

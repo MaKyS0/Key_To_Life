@@ -11,7 +11,7 @@ import { loadScheduleData } from '@/lib/cached-data';
 
 export const metadata: Metadata = {
   title: 'Қоңырау',
-  description: 'Звонки лицея БИЛ: что идёт сейчас и сколько до звонка',
+  description: 'Лицей-интернат «Білім-инновация» в Костанае: фото, учебный день, звонки и что идёт прямо сейчас',
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { LINKS, LYCEUM } from '@/lib/lyceum';
+import { PHOTO_CREDIT, PHOTOS } from '@/lib/photos';
 import s from './page.module.css';
 
 export const metadata: Metadata = {
@@ -34,7 +36,10 @@ export default function Contacts() {
         </h1>
         <address className={s.address}>
           <span className={s.city}>{LYCEUM.city}</span>
-          <span className={s.street}>{LYCEUM.address}</span>
+          <span className={s.street}>
+            {/* Keep the house number with the street name. */}
+            {LYCEUM.address.replace(', ', ',\u00a0')}
+          </span>
           <a className={s.phone} href={LYCEUM.phoneHref}>
             {LYCEUM.phone}
           </a>
@@ -46,6 +51,19 @@ export default function Contacts() {
           {LYCEUM.nameKk}
         </p>
       </section>
+
+      <figure className={s.photo}>
+        <Image
+          src={PHOTOS.building.src}
+          alt={PHOTOS.building.alt}
+          fill
+          sizes="(max-width: 900px) 100vw, 45vw"
+          placeholder="blur"
+        />
+        <figcaption>
+          {PHOTOS.building.caption}. <a href={PHOTO_CREDIT.href}>{PHOTO_CREDIT.text}</a>
+        </figcaption>
+      </figure>
 
       <section className={s.elsewhere} aria-labelledby="elsewhere-title">
         <h2 id="elsewhere-title" className={s.subtitle}>

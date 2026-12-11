@@ -33,7 +33,7 @@ describe('nowLine without lessons', () => {
     expect(lineAt('2026-12-11', 17, 5)).toEqual({
       title: 'Учебный день окончен',
       detail: 'понедельник, 14 декабря, первый звонок в 08:20',
-      big: '2 дн 15 ч',
+      big: 'через 2 дн 15 ч',
       live: false,
     });
   });
@@ -42,7 +42,7 @@ describe('nowLine without lessons', () => {
     expect(lineAt('2026-12-16', 10, 0)).toEqual({
       title: 'Сегодня праздник: День Независимости',
       detail: 'четверг, 17 декабря, первый звонок в 08:20',
-      big: '22 ч 20 мин',
+      big: 'через 22 ч 20 мин',
       live: false,
     });
   });
