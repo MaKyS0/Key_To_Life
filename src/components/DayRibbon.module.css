@@ -43,7 +43,7 @@
 .track {
   position: relative;
   list-style: none;
-  border-radius: 8px;
+  border-radius: 0;
   background-color: var(--tint);
   background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
   background-size: calc(100% / 13) 100%;
@@ -57,7 +57,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--sheet);
-  border-radius: 7px;
+  border-radius: 3px;
   font-size: 15px;
   font-weight: 600;
   overflow: hidden;

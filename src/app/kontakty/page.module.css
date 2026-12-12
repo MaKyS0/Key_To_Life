@@ -7,15 +7,15 @@
 
 .sheet {
   padding: 36px 40px 34px;
-  border-radius: 14px;
   background: var(--sheet);
   box-shadow: var(--sheet-shadow);
 }
 
 .title {
-  font-size: clamp(26px, 2.6vw, 34px);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .address {
@@ -52,19 +52,7 @@
 }
 
 .map {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 11px 20px;
-  border-radius: 999px;
-  background: var(--navy);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.map:hover {
-  background: var(--navy-deep);
+  margin-top: 28px;
 }
 
 .kk {
@@ -79,7 +67,6 @@
   position: relative;
   overflow: hidden;
   min-height: 420px;
-  border-radius: 14px;
   background: var(--past);
 }
 
@@ -90,12 +77,11 @@
 
 .photo figcaption {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
-  max-width: calc(100% - 32px);
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgb(24 33 75 / 0.78);
+  left: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 8px 14px;
+  background: rgb(24 33 75 / 0.86);
   color: #fff;
   font-size: 14px;
   font-weight: 500;
@@ -111,8 +97,10 @@
 
 .subtitle {
   margin-bottom: 22px;
-  font-size: 22px;
-  font-weight: 600;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .links {
@@ -130,9 +118,6 @@
 .links a {
   justify-self: start;
   color: var(--navy);
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
   font-size: 19px;
   font-weight: 600;
 }

@@ -1,84 +1,98 @@
-/* Hero: navy copy on the left, the entrance photo on the right, an ornament band underneath. */
+/* Patterns from the reference (docs/superpowers/specs/2026-12-12-reference-design.md):
+   full-bleed photo hero with a panel, photo + text splits, a hairline quote, a navy band. */
+
+/* Hero: the entrance photo across the page, darkened from the bottom; the panel sits on the dark part. */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
-  min-height: clamp(560px, calc(100vh - 160px), 700px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(620px, calc(100svh - 88px), 860px);
   background: var(--navy);
   color: #fff;
+  --link-line: var(--gold);
 }
 
 .hero :focus-visible {
   outline-color: var(--gold);
 }
 
-.copy {
-  display: flex;
-  flex-direction: column;
-  padding: 56px 48px 44px var(--page-x);
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.heroPhoto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(24 33 75 / 0.95) 0%,
+    rgb(24 33 75 / 0.86) 36%,
+    rgb(24 33 75 / 0.3) 70%,
+    rgb(24 33 75 / 0.15) 100%
+  );
+}
+
+.heroPhoto figcaption {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  right: var(--page-x);
+  padding: 6px 10px;
+  background: rgb(24 33 75 / 0.8);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.panel {
+  width: min(100% - 2 * var(--page-x), var(--content));
+  margin: 0 auto;
+  padding: 180px 0 56px;
 }
 
 .title {
-  font-size: clamp(36px, 3.6vw, 52px);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-family: var(--display);
+  font-size: clamp(34px, 9.4vw, 88px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
 }
 
 .nowrap {
   white-space: nowrap;
 }
 
-.motto {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 28px;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--gold);
+.panelRow {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px clamp(32px, 5vw, 80px);
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule-on-navy);
 }
 
-.motto small {
-  max-width: 46ch;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--on-navy);
+.panelText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
 }
 
 .lead {
-  max-width: 44ch;
-  margin: 24px 0 36px;
-  font-size: 19px;
-  line-height: 1.55;
-}
-
-.copy > :last-child {
-  margin-top: auto;
-}
-
-.heroPhoto {
-  position: relative;
-  min-height: 360px;
-}
-
-.heroPhoto img,
-.figure img {
-  object-fit: cover;
-}
-
-.heroPhoto figcaption,
-.figure figcaption {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  max-width: calc(100% - 32px);
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgb(24 33 75 / 0.78);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 500;
+  max-width: 36ch;
+  font-family: var(--display);
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.3;
 }
 
 .band {
@@ -86,198 +100,371 @@
   background: var(--navy);
 }
 
-/* Below the hero: photos, the school day, how to get in. */
-.page {
-  max-width: calc(1296px + 2 * var(--page-x));
-  margin: 0 auto;
-  padding: 72px var(--page-x) 88px;
+/* Sections: white and grey bands, 120 px apart on a desktop. */
+.section {
+  padding-block: var(--section-y);
+  background: var(--sheet);
 }
 
-.head {
+.grey {
+  background: var(--stone);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--page-x), var(--content));
+  margin-inline: auto;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 48px clamp(40px, 6vw, 96px);
+}
+
+.reverse {
+  align-items: center;
+}
+
+.text {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 26px;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .h2 {
-  font-size: clamp(26px, 2.2vw, 34px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-family: var(--display);
+  font-size: clamp(38px, 4.6vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
-.credit {
-  font-size: 15px;
+.h3 {
+  margin-top: 36px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.h2 + .h3 {
+  margin-top: 40px;
+}
+
+.body {
+  max-width: 56ch;
+  margin-top: 10px;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.6;
+}
+
+.h2 + .body {
+  margin-top: 28px;
+}
+
+.facts {
+  align-self: stretch;
+  margin: 40px 0 44px;
+  border-top: 1px solid var(--rule);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.facts dd {
+  font-size: 17px;
+  line-height: 1.45;
   color: var(--soft);
 }
 
-.grid {
+.photos {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  grid-template-rows: 270px auto;
   gap: 16px;
 }
 
 .figure {
   position: relative;
   overflow: hidden;
-  min-height: 220px;
-  border-radius: 14px;
   background: var(--past);
 }
 
-.tall {
-  grid-row: span 2;
+.figure img {
+  object-fit: cover;
 }
 
-.facts {
-  grid-column: 2 / span 2;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 28px;
-  padding: 26px 28px;
-  border-radius: 14px;
-  background: var(--sheet);
-  box-shadow: var(--sheet-shadow);
+.figure figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 8px 14px;
+  background: rgb(24 33 75 / 0.86);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.facts dt {
-  font-size: 36px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
+.sign {
+  aspect-ratio: 4 / 3;
+}
+
+.plaques {
+  aspect-ratio: 1024 / 491;
+}
+
+.hall {
+  aspect-ratio: 4 / 5;
+}
+
+/* The banner's motto as a pull quote, hung from a gold line. */
+.quoteSection {
+  padding-top: 0;
+}
+
+.quoteSection::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 72px;
+  margin: 0 auto 64px;
+  background: var(--gold-ink);
+}
+
+.quote {
+  width: min(100% - 2 * var(--page-x), 850px);
+  margin-inline: auto;
+}
+
+.quote blockquote p {
+  padding: 0 0 40px 40px;
+  border-left: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--display);
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.15;
   color: var(--navy);
 }
 
-.facts dd {
-  margin-top: 10px;
+.quote figcaption {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
   font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.dayText {
+  max-width: 68ch;
+  margin: 24px 0 8px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.wrap > a {
+  margin-top: 32px;
+}
+
+/* Other pages: a name, what is there, an arrow; a hairline on top. */
+.more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  height: 100%;
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.tileName {
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.tileWhat {
+  font-size: 16px;
   line-height: 1.45;
   color: var(--soft);
 }
 
-.sheet {
-  margin-top: 80px;
-  padding: 36px 40px 30px;
-  border-radius: 14px;
-  background: var(--sheet);
-  box-shadow: var(--sheet-shadow);
-}
-
-.caption {
-  max-width: 68ch;
-  margin-top: 12px;
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 72px;
-  max-width: 1120px;
-  margin-top: 72px;
-}
-
-.columns h2 {
-  margin-bottom: 12px;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.columns p {
-  max-width: 60ch;
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.columns a {
+.tile svg {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
   color: var(--navy);
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  transition: transform 0.3s;
+}
+
+.tile:hover svg {
+  transform: translateX(6px);
+}
+
+.tile:hover .tileName {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
 }
 
 .sources {
   max-width: 80ch;
-  margin-top: 56px;
+  margin-top: 64px;
   padding-top: 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--rule);
   font-size: 14px;
   line-height: 1.55;
   color: var(--soft);
 }
 
-@media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 300px 220px auto;
-  }
+/* Navy band: where the lyceum is, three ways to get there in a hairline grid. */
+.visit {
+  padding: 0 var(--page-x) var(--section-y);
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+}
 
-  .tall {
-    grid-row: auto;
-    grid-column: span 2;
-  }
+.visit::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 72px;
+  margin: 0 auto 56px;
+  background: var(--gold);
+}
 
-  .facts {
-    grid-column: span 2;
-  }
+.visit :focus-visible {
+  outline-color: var(--gold);
+}
+
+.visitTitle {
+  font-family: var(--display);
+  font-size: clamp(34px, 3.6vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.visitText {
+  margin-top: 12px;
+  font-size: 19px;
+  color: var(--on-navy);
+}
+
+.visitLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 850px);
+  margin: 40px auto 0;
+  border-top: 1px solid var(--rule-on-navy);
+  list-style: none;
+}
+
+.visitLinks li {
+  border-bottom: 1px solid var(--rule-on-navy);
+}
+
+.visitLinks li:first-child {
+  border-right: 1px solid var(--rule-on-navy);
+}
+
+.visitLinks li:last-child {
+  grid-column: 1 / -1;
+}
+
+.visitLinks a {
+  display: block;
+  padding: 24px;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.visitLinks a:hover {
+  background: rgb(255 255 255 / 0.06);
 }
 
 @media (max-width: 900px) {
-  .hero {
+  .panelRow,
+  .split {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hall {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Phones: the photo above, the panel below it on navy. */
+@media (max-width: 700px) {
+  .hero {
     min-height: 0;
   }
 
   .heroPhoto {
-    order: -1;
-    min-height: 0;
-    height: 56vw;
+    position: relative;
+    z-index: 0;
+    height: 64vw;
   }
 
-  .copy {
-    padding: 32px var(--page-x) 28px;
+  .heroPhoto::after {
+    background: linear-gradient(to top, var(--navy), transparent 50%);
   }
 
-  .lead {
-    margin-bottom: 28px;
+  .panel {
+    padding: 8px 0 36px;
   }
 
-  .page {
-    padding-top: 48px;
+  .panelRow {
+    margin-top: 24px;
+    padding-top: 24px;
   }
 
-  .sheet {
-    margin-top: 56px;
-    padding: 24px 18px 18px;
-  }
-
-  .columns {
+  .facts div {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 48px;
+    gap: 8px;
+  }
+
+  .quote blockquote p {
+    padding-left: 20px;
+  }
+
+  .visitLinks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visitLinks li:first-child {
+    border-right: 0;
   }
 }
 
-@media (max-width: 600px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-
-  .tall,
-  .facts {
-    grid-column: auto;
-  }
-
-  .figure {
-    min-height: 240px;
-  }
-
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 359px) {
+  .nowrap {
+    white-space: normal;
   }
 }

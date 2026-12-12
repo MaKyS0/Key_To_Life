@@ -3,6 +3,7 @@ import '@fontsource/geologica/400.css';
 import '@fontsource/geologica/500.css';
 import '@fontsource/geologica/600.css';
 import '@fontsource/geologica/800.css';
+import '@fontsource/prata/400.css';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';

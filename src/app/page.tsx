@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLink } from '@/components/ArrowLink';
 import { DayRibbon } from '@/components/DayRibbon';
 import { NowStrip } from '@/components/NowStrip';
 import { Ornament } from '@/components/Ornament';
@@ -7,6 +9,7 @@ import { loadScheduleData } from '@/lib/cached-data';
 import { dayFacts } from '@/lib/day';
 import { formatTime, plural, weekdaysTag } from '@/lib/format';
 import { LINKS, LYCEUM, NETWORK } from '@/lib/lyceum';
+import { moreLinks } from '@/lib/nav';
 import { PHOTO_CREDIT, PHOTOS, type Photo } from '@/lib/photos';
 import s from './page.module.css';
 
@@ -17,15 +20,16 @@ export const metadata: Metadata = {
 
 const number = new Intl.NumberFormat('ru-RU');
 
-function Figure({ photo, sizes, className }: { photo: Photo; sizes: string; className?: string }) {
+function Figure({ photo, sizes, className }: { photo: Photo; sizes: string; className: string }) {
   return (
-    <figure className={className ? `${s.figure} ${className}` : s.figure}>
+    <figure className={`${s.figure} ${className}`}>
       <Image src={photo.src} alt={photo.alt} fill sizes={sizes} placeholder="blur" />
       <figcaption>{photo.caption}</figcaption>
     </figure>
   );
 }
 
+// Section order and patterns follow the reference: docs/superpowers/specs/2026-12-12-reference-design.md.
 export default async function About() {
   const facts = dayFacts(await loadScheduleData());
   const lunchTimes = facts.lunches.map((l) => formatTime(l.start));
@@ -35,20 +39,6 @@ export default async function About() {
   return (
     <>
       <section className={s.hero} aria-labelledby="lyceum-title">
-        <div className={s.copy}>
-          <h1 id="lyceum-title" className={s.title}>
-            <span className={s.nowrap}>«Білім-инновация»</span> в&nbsp;Костанае
-          </h1>
-          <p className={s.motto}>
-            <span lang="kk">Сапалы білім, саналы тәрбие</span>
-            <small>«Качественное образование, осознанное воспитание» — надпись на баннере у входа</small>
-          </p>
-          <p className={s.lead}>
-            Лицей-интернат для одарённых мальчиков, один из {NETWORK.lyceums} лицеев сети «Білім-инновация» в
-            Казахстане. Уроки на {NETWORK.languages}.
-          </p>
-          <NowStrip />
-        </div>
         <figure className={s.heroPhoto}>
           <Image
             src={PHOTOS.entrance.src}
@@ -56,55 +46,103 @@ export default async function About() {
             fill
             preload
             fetchPriority="high"
-            sizes="(max-width: 900px) 100vw, 60vw"
+            sizes="100vw"
             placeholder="blur"
           />
           <figcaption>{PHOTOS.entrance.caption}</figcaption>
         </figure>
+        <div className={s.panel}>
+          <h1 id="lyceum-title" className={s.title}>
+            <span className={s.nowrap}>«Білім-инновация»</span> в&nbsp;Костанае
+          </h1>
+          <div className={s.panelRow}>
+            <NowStrip />
+            <div className={s.panelText}>
+              <p className={s.lead}>
+                Лицей-интернат для одарённых мальчиков, один из {NETWORK.lyceums} лицеев сети «Білім-инновация» в
+                Казахстане.
+              </p>
+              <ArrowLink href="/zvonki">Расписание звонков</ArrowLink>
+            </div>
+          </div>
+        </div>
       </section>
       <div className={s.band}>
         <Ornament />
       </div>
 
-      <div className={s.page}>
-        <section aria-labelledby="near-title">
-          <div className={s.head}>
+      <section className={s.section} aria-labelledby="near-title">
+        <div className={`${s.wrap} ${s.split}`}>
+          <div className={s.text}>
             <h2 id="near-title" className={s.h2}>
               Лицей вблизи
             </h2>
-            <a className={s.credit} href={PHOTO_CREDIT.href}>
-              {PHOTO_CREDIT.text}
-            </a>
-          </div>
-          <div className={s.grid}>
-            <Figure photo={PHOTOS.sign} sizes="(max-width: 900px) 100vw, 40vw" className={s.tall} />
-            <Figure photo={PHOTOS.plaques} sizes="(max-width: 900px) 50vw, 30vw" />
-            <Figure photo={PHOTOS.hall} sizes="(max-width: 900px) 50vw, 30vw" />
+            <p className={s.body}>
+              Здание на улице {LYCEUM.address.replace(', ', ', ')} в Костанае. На табличках у входа — полное название:
+              лицей-интернат «Білім-инновация» для одарённых детей.
+            </p>
             <dl className={s.facts}>
               <div>
                 <dt>{NETWORK.lyceums}</dt>
-                <dd>лицея «Білім-инновация» по всему Казахстану, костанайский — один из них</dd>
-              </div>
-              <div>
-                <dt>{NETWORK.languageNames.length}</dt>
-                <dd>языка обучения: {NETWORK.languageNames.join(', ')}</dd>
+                <dd>лицея в сети «Білім-инновация» по всему Казахстану</dd>
               </div>
               <div>
                 <dt>{number.format(graduates.grants)}</dt>
                 <dd>
-                  выпускник сети в {graduates.year} получил грант, {graduates.nazarbayev} поступили в Назарбаев
-                  Университет
+                  выпускник сети получил грант в <span className={s.nowrap}>{graduates.year}</span> году
                 </dd>
               </div>
+              <div>
+                <dt>{graduates.nazarbayev}</dt>
+                <dd>из них поступили в Назарбаев Университет</dd>
+              </div>
             </dl>
+            <ArrowLink href="/kontakty">Адрес и телефон</ArrowLink>
           </div>
-        </section>
+          <div className={s.photos}>
+            <Figure photo={PHOTOS.sign} sizes="(max-width: 900px) 100vw, 50vw" className={s.sign} />
+            <Figure photo={PHOTOS.plaques} sizes="(max-width: 900px) 100vw, 50vw" className={s.plaques} />
+          </div>
+        </div>
+      </section>
 
-        <section className={s.sheet} aria-labelledby="day-title">
+      <section className={`${s.section} ${s.quoteSection}`} aria-label="Надпись у входа">
+        <figure className={s.quote}>
+          <blockquote lang="kk">
+            <p>Сапалы білім, саналы тәрбие</p>
+          </blockquote>
+          <figcaption>
+            «Качественное образование, осознанное воспитание» — надпись на баннере у входа в лицей
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className={`${s.section} ${s.grey}`} aria-labelledby="study-title">
+        <div className={`${s.wrap} ${s.split} ${s.reverse}`}>
+          <Figure photo={PHOTOS.hall} sizes="(max-width: 900px) 100vw, 40vw" className={s.hall} />
+          <div className={s.text}>
+            <h2 id="study-title" className={s.h2}>
+              Чему учат и как поступить
+            </h2>
+            <h3 className={s.h3}>На четырёх языках</h3>
+            <p className={s.body}>Уроки идут на {NETWORK.languages} языках.</p>
+            <h3 className={s.h3}>С подготовкой к олимпиадам</h3>
+            <p className={s.body}>У лицеев сети давние традиции подготовки к предметным олимпиадам.</p>
+            <h3 className={s.h3}>По вступительному экзамену</h3>
+            <p className={s.body}>
+              Регистрация — на <a href={LINKS.exam}>bilemtihan.kz</a>, первый этап — {NETWORK.examStageOne}. Сроки и
+              правила на текущий год — на <a href={LINKS.bil}>bil.edu.kz</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={s.section} aria-labelledby="day-title">
+        <div className={s.wrap}>
           <h2 id="day-title" className={s.h2}>
             Учебный день
           </h2>
-          <p className={s.caption}>
+          <p className={s.dayText}>
             Регистрация в {formatTime(facts.firstBell)}, потом {plural(facts.lessonCount, 'урок', 'урока', 'уроков')} по{' '}
             {plural(facts.lessonMinutes, 'минуте', 'минуты', 'минут')} — до {formatTime(facts.lessonsEnd)}.{' '}
             {lunchTimes.length > 1 ? `Обед по сменам: в ${lunchTimes.join(' и в ')}.` : `Обед в ${lunchTimes[0]}.`}
@@ -112,33 +150,56 @@ export default async function About() {
               ` По вечерам${etudeDays ? ` (${etudeDays})` : ''} — ${plural(facts.etude.count, 'этюд', 'этюда', 'этюдов')}, с ${formatTime(facts.etude.start)} до ${formatTime(facts.etude.end)}.`}
           </p>
           <DayRibbon />
-        </section>
-
-        <div className={s.columns}>
-          <section aria-labelledby="study-title">
-            <h2 id="study-title">Чему учат</h2>
-            <p>
-              Уроки идут на {NETWORK.languages} языках. У лицеев сети давние традиции подготовки к предметным
-              олимпиадам.
-            </p>
-          </section>
-          <section aria-labelledby="admission-title">
-            <h2 id="admission-title">Как поступить</h2>
-            <p>
-              Зачисляют по результатам вступительного экзамена. Регистрация — на <a href={LINKS.exam}>bilemtihan.kz</a>,
-              первый этап — {NETWORK.examStageOne}. Сроки и правила на текущий год — на{' '}
-              <a href={LINKS.bil}>bil.edu.kz</a>.
-            </p>
-          </section>
+          <ArrowLink href="/chasy">Что идёт сейчас</ArrowLink>
         </div>
+      </section>
 
-        <p className={s.sources}>
-          Факты о сети — с сайта <a href={LINKS.bil}>bil.edu.kz</a>, название и адрес — с{' '}
-          <a href={LINKS.edupage}>aybilim.edupage.org</a>, учебный день — из расписания звонков на этом сайте, фото — из{' '}
-          <a href={PHOTO_CREDIT.href}>галереи лицея на Яндекс Картах</a>, их загрузили посетители. Полное название:{' '}
-          <span lang="kk">{LYCEUM.nameKk}</span>. Проверено в декабре 2026 года.
+      <section className={`${s.section} ${s.grey}`} aria-labelledby="more-title">
+        <div className={s.wrap}>
+          <h2 id="more-title" className={s.h2}>
+            Ещё на сайте
+          </h2>
+          <ul className={s.more}>
+            {moreLinks(null).map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={s.tile}>
+                  <span className={s.tileName}>{l.label}</span>
+                  <span className={s.tileWhat}>{l.what}</span>
+                  <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true">
+                    <path d="M0 7h18M12 1l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                  </svg>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className={s.sources}>
+            Факты о сети — с сайта <a href={LINKS.bil}>bil.edu.kz</a>, название и адрес — с{' '}
+            <a href={LINKS.edupage}>aybilim.edupage.org</a>, учебный день — из расписания звонков на этом сайте, фото —
+            из <a href={PHOTO_CREDIT.href}>галереи лицея на Яндекс Картах</a>, их загрузили посетители. Полное название:{' '}
+            <span lang="kk">{LYCEUM.nameKk}</span>. Проверено в декабре 2026 года.
+          </p>
+        </div>
+      </section>
+
+      <section className={s.visit} aria-labelledby="visit-title">
+        <h2 id="visit-title" className={s.visitTitle}>
+          Приехать в лицей
+        </h2>
+        <p className={s.visitText}>
+          {LYCEUM.city}, {LYCEUM.address.replace(', ', ', ')}
         </p>
-      </div>
+        <ul className={s.visitLinks}>
+          <li>
+            <a href={LYCEUM.phoneHref}>Позвонить: {LYCEUM.phone}</a>
+          </li>
+          <li>
+            <a href={LINKS.map}>Маршрут в 2ГИС</a>
+          </li>
+          <li>
+            <Link href="/kontakty">Все контакты</Link>
+          </li>
+        </ul>
+      </section>
     </>
   );
 }

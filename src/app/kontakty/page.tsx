@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { ArrowLink } from '@/components/ArrowLink';
 import { LINKS, LYCEUM } from '@/lib/lyceum';
 import { PHOTO_CREDIT, PHOTOS } from '@/lib/photos';
 import s from './page.module.css';
@@ -44,9 +45,9 @@ export default function Contacts() {
             {LYCEUM.phone}
           </a>
         </address>
-        <a className={s.map} href={LINKS.map}>
-          Открыть на карте 2ГИС
-        </a>
+        <div className={s.map}>
+          <ArrowLink href={LINKS.map}>Открыть на карте 2ГИС</ArrowLink>
+        </div>
         <p className={s.kk} lang="kk">
           {LYCEUM.nameKk}
         </p>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TABS, footerParts } from './nav';
+import { TABS, footerParts, moreLinks } from './nav';
 
 describe('tabs', () => {
   it('opens with the lyceum page and keeps the clock on its own tab', () => {
@@ -24,5 +24,21 @@ describe('footerParts', () => {
   it('shows neither where the shift changes nothing', () => {
     expect(footerParts(null)).toEqual({ legend: false, shift: false });
     expect(footerParts('kontakty')).toEqual({ legend: false, shift: false });
+  });
+});
+
+describe('moreLinks', () => {
+  it('lists the other pages from the front page, each with what is on it', () => {
+    expect(moreLinks(null).map((l) => [l.href, l.label, l.what])).toEqual([
+      ['/chasy', 'Часы', 'Что идёт сейчас и сколько до звонка'],
+      ['/zvonki', 'Звонки', 'Звонки, перемены, обед в две смены и ближайшие праздники'],
+      ['/kontakty', 'Контакты', 'Адрес, телефон и где ещё узнать о лицее'],
+    ]);
+  });
+
+  it('never links a page to itself', () => {
+    for (const tab of TABS) {
+      expect(moreLinks(tab.segment).map((l) => l.href)).not.toContain(tab.href);
+    }
   });
 });
