@@ -58,6 +58,15 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* A word longer than the line (narrow phones, large text settings) breaks instead of pushing the page sideways. */
+h1,
+h2,
+h3,
+p,
+dd {
+  overflow-wrap: break-word;
+}
+
 main {
   flex: none;
   position: relative;

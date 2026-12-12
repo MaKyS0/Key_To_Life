@@ -15,7 +15,7 @@ const day = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', ye
 function Cite({ source }: { source: Source }) {
   return (
     <a className={s.cite} href={source.href}>
-      {source.name}, {day.format(new Date(source.date))}
+      {source.name}, <span className={s.date}>{day.format(new Date(source.date))}</span>
     </a>
   );
 }

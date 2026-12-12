@@ -74,15 +74,23 @@ export default async function About() {
       </div>
 
       <section className={s.section} aria-labelledby="near-title">
-        <div className={`${s.wrap} ${s.split}`}>
-          <div className={s.text}>
+        {/* Three parts on a grid: on a desktop the photos fill the height of the text beside them,
+            on a phone they come right after the paragraph about the sign and the plaques. */}
+        <div className={`${s.wrap} ${s.near}`}>
+          <div className={s.intro}>
             <h2 id="near-title" className={s.h2}>
               Лицей вблизи
             </h2>
             <p className={s.body}>
-              Здание на улице {LYCEUM.address.replace(', ', ', ')} в Костанае. На табличках у входа — полное название:
+              Здание на улице {LYCEUM.address.replace(', ', ', ')} в Костанае. На табличках у входа — полное название:
               лицей-интернат «Білім-инновация» для одарённых детей.
             </p>
+          </div>
+          <div className={s.photos}>
+            <Figure photo={PHOTOS.sign} sizes="(max-width: 600px) 100vw, 50vw" className={s.sign} />
+            <Figure photo={PHOTOS.plaques} sizes="(max-width: 600px) 100vw, 50vw" className={s.plaques} />
+          </div>
+          <div className={s.outro}>
             <dl className={s.facts}>
               <div>
                 <dt>{NETWORK.lyceums}</dt>
@@ -101,10 +109,6 @@ export default async function About() {
             </dl>
             <ArrowLink href="/kontakty">Адрес и телефон</ArrowLink>
           </div>
-          <div className={s.photos}>
-            <Figure photo={PHOTOS.sign} sizes="(max-width: 900px) 100vw, 50vw" className={s.sign} />
-            <Figure photo={PHOTOS.plaques} sizes="(max-width: 900px) 100vw, 50vw" className={s.plaques} />
-          </div>
         </div>
       </section>
 
@@ -120,12 +124,12 @@ export default async function About() {
       </section>
 
       <section className={`${s.section} ${s.grey}`} aria-labelledby="study-title">
-        <div className={`${s.wrap} ${s.split} ${s.reverse}`}>
-          <Figure photo={PHOTOS.hall} sizes="(max-width: 900px) 100vw, 40vw" className={s.hall} />
-          <div className={s.text}>
-            <h2 id="study-title" className={s.h2}>
-              Чему учат и как поступить
-            </h2>
+        <div className={`${s.wrap} ${s.study}`}>
+          <h2 id="study-title" className={`${s.h2} ${s.studyTitle}`}>
+            Чему учат и как поступить
+          </h2>
+          <Figure photo={PHOTOS.hall} sizes="(max-width: 900px) 100vw, 45vw" className={s.hall} />
+          <div className={s.studyText}>
             <h3 className={s.h3}>На четырёх языках</h3>
             <p className={s.body}>Уроки идут на {NETWORK.languages} языках.</p>
             <h3 className={s.h3}>С подготовкой к олимпиадам</h3>

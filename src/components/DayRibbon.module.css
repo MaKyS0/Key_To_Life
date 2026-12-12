@@ -1,12 +1,12 @@
 .scroll {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding-top: 30px;
 }
 
 .body {
   display: grid;
-  grid-template-columns: 116px minmax(780px, 1fr);
-  column-gap: 18px;
+  grid-template-columns: 134px minmax(780px, 1fr);
   /* room for the last hour label, centred on the right edge */
   padding-right: 10px;
 }
@@ -17,6 +17,15 @@
   grid-template-rows: 52px 52px;
   row-gap: 10px;
   align-content: start;
+}
+
+/* When the ribbon scrolls sideways the shift names stay put and the hours slide under them. */
+.labels {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  padding-right: 18px;
+  background: var(--sheet);
 }
 
 .label {
@@ -113,10 +122,24 @@
   color: var(--hand);
 }
 
+/* Too narrow for the whole day: the right edge fades to show the ribbon goes on. */
+@media (max-width: 1023px) {
+  .scroll {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+
+  .body {
+    padding-right: 32px;
+  }
+}
+
 @media (max-width: 600px) {
   .body {
-    grid-template-columns: 82px minmax(600px, 1fr);
-    column-gap: 12px;
+    grid-template-columns: 94px minmax(600px, 1fr);
+  }
+
+  .labels {
+    padding-right: 12px;
   }
 
   .label {

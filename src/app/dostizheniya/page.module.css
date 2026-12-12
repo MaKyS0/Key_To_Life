@@ -36,6 +36,10 @@
 .cite {
   color: var(--soft);
   font-size: 14px;
+}
+
+/* A long source name may wrap on a narrow phone; the date stays in one piece. */
+.cite .date {
   white-space: nowrap;
 }
 
@@ -307,5 +311,22 @@
 
   .quote blockquote p {
     padding-left: 20px;
+  }
+
+  .round {
+    padding: 24px 20px 20px;
+  }
+
+  /* «Общеобразовательные» and «Республиканская» are long words: on a 320 px phone they must still fit. */
+  .roundTitle {
+    font-size: clamp(20px, 6.2vw, 24px);
+  }
+
+  .h2 {
+    font-size: clamp(28px, 9.4vw, 36px);
+  }
+
+  .title {
+    font-size: clamp(38px, 13vw, 46px);
   }
 }

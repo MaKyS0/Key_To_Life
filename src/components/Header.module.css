@@ -119,23 +119,43 @@
     font-size: 12px;
   }
 
+  /* One line of tabs from edge to edge, scrolled sideways; the faded right edge says there is more. */
   .nav {
     order: 3;
-    width: 100%;
-    margin-left: -12px;
+    flex-wrap: nowrap;
+    width: calc(100% + 2 * var(--page-x));
+    margin: -6px calc(-1 * var(--page-x)) 0;
+    padding: 6px calc(var(--page-x) - 12px);
+    padding-right: 40px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 8px 40px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
     font-size: 16px;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
   }
 
   .tab,
   .soon {
-    padding: 8px 12px;
+    flex: none;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  /* The name and the time share the first line; the date would push the time onto a line of its own. */
+  .date {
+    display: none;
   }
 
   .when {
-    font-size: 14px;
+    font-size: 17px;
   }
 
   .clock {
-    margin-left: 8px;
+    margin-left: 0;
   }
 }

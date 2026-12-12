@@ -115,21 +115,55 @@
   margin-inline: auto;
 }
 
-.split {
+/* Text beside photos. The photos have no height of their own on a desktop: they fill the height
+   of the text, so the top of the heading and the top of the photo, the last line and the bottom
+   of the photo sit on the same lines. On narrow screens the parts stack in reading order. */
+.near,
+.study {
   display: grid;
+  column-gap: clamp(40px, 6vw, 96px);
+}
+
+.near {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: start;
-  gap: 48px clamp(40px, 6vw, 96px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'intro photos'
+    'outro photos';
+  row-gap: 40px;
 }
 
-.reverse {
-  align-items: center;
+.intro {
+  grid-area: intro;
 }
 
-.text {
+.outro {
+  grid-area: outro;
+  align-self: end;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.study {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'photo title'
+    'photo text';
+  row-gap: 40px;
+}
+
+.studyTitle {
+  grid-area: title;
+}
+
+.studyText {
+  grid-area: text;
+}
+
+.studyText > .h3:first-child {
+  margin-top: 0;
 }
 
 .h2 {
@@ -148,10 +182,6 @@
   line-height: 1.2;
 }
 
-.h2 + .h3 {
-  margin-top: 40px;
-}
-
 .body {
   max-width: 56ch;
   margin-top: 10px;
@@ -165,7 +195,7 @@
 
 .facts {
   align-self: stretch;
-  margin: 40px 0 44px;
+  margin-bottom: 44px;
   border-top: 1px solid var(--rule);
 }
 
@@ -194,8 +224,11 @@
 }
 
 .photos {
+  grid-area: photos;
   display: grid;
+  grid-template-rows: 3fr 2fr;
   gap: 16px;
+  min-height: 480px;
 }
 
 .figure {
@@ -219,16 +252,22 @@
   font-weight: 500;
 }
 
-.sign {
-  aspect-ratio: 4 / 3;
+/* Where each photo keeps its subject when the frame is cropped. */
+.sign img {
+  object-position: 60% 62%;
 }
 
-.plaques {
-  aspect-ratio: 1024 / 491;
+.plaques img {
+  object-position: 50% 38%;
 }
 
 .hall {
-  aspect-ratio: 4 / 5;
+  grid-area: photo;
+  min-height: 420px;
+}
+
+.hall img {
+  object-position: 50% 30%;
 }
 
 /* The banner's motto as a pull quote, hung from a gold line. */
@@ -457,8 +496,7 @@
 }
 
 @media (max-width: 900px) {
-  .panelRow,
-  .split {
+  .panelRow {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -467,8 +505,56 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Reading order: what it is, the photo of it, then the rest. */
+  .near,
+  .study {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 32px;
+  }
+
+  .near {
+    grid-template-areas: 'intro' 'photos' 'outro';
+  }
+
+  .study {
+    grid-template-areas: 'title' 'photo' 'text';
+  }
+
+  .photos {
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+  }
+
+  .sign,
+  .plaques {
+    aspect-ratio: 3 / 2;
+  }
+
   .hall {
+    min-height: 0;
     aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .photos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sign {
+    aspect-ratio: 4 / 3;
+  }
+
+  .plaques {
+    aspect-ratio: 1024 / 491;
+  }
+
+  .figure figcaption {
+    padding: 6px 10px;
+    font-size: 13px;
   }
 }
 

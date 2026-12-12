@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { ribbonBlocks } from '@/lib/day';
 import { formatTime } from '@/lib/format';
 import { periodsFor, type LunchShift, type PeriodKind } from '@/lib/schedule';
@@ -25,6 +26,17 @@ export function DayRibbon() {
   const { data, now, status } = useLive();
   const seconds = now === null ? null : lyceumMoment(now).seconds;
   const showNow = seconds !== null && status !== null && status.type !== 'off' && seconds >= FROM && seconds <= TO;
+  const scroll = useRef<HTMLDivElement>(null);
+  const centred = useRef(false);
+
+  // Narrow screens see part of the day: open it at the current moment, once, then leave it to the reader.
+  useEffect(() => {
+    const box = scroll.current;
+    const line = box?.querySelector<HTMLElement>('[data-now]');
+    if (centred.current || !box || !line || box.scrollWidth <= box.clientWidth) return;
+    centred.current = true;
+    box.scrollLeft += line.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientWidth * 0.6;
+  }, [showNow]);
 
   const lanes = SHIFTS.map((shift) => {
     const periods = periodsFor('regular', data, shift);
@@ -33,7 +45,7 @@ export function DayRibbon() {
   });
 
   return (
-    <div className={s.scroll}>
+    <div ref={scroll} className={s.scroll}>
       <div className={s.body}>
         <div className={s.labels}>
           {lanes.map(({ shift, lunch }) => (
@@ -69,7 +81,7 @@ export function DayRibbon() {
             ))}
           </div>
           {showNow && (
-            <div className={s.now} style={{ left: at(seconds) }}>
+            <div className={s.now} style={{ left: at(seconds) }} data-now>
               <span>сейчас {formatTime(seconds)}</span>
             </div>
           )}
