@@ -4,6 +4,12 @@ export type Tab = { href: string; segment: string | null; label: string; what: s
 
 export const TABS: Tab[] = [
   { href: '/', segment: null, label: 'О лицее', what: 'Фото лицея, учебный день и как поступить' },
+  {
+    href: '/dostizheniya',
+    segment: 'dostizheniya',
+    label: 'Достижения',
+    what: 'Медали учеников на олимпиадах и награды учителей',
+  },
   { href: '/chasy', segment: 'chasy', label: 'Часы', what: 'Что идёт сейчас и сколько до звонка' },
   {
     href: '/zvonki',

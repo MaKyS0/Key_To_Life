@@ -3,8 +3,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLink } from '@/components/ArrowLink';
 import { DayRibbon } from '@/components/DayRibbon';
+import { MedalBadge } from '@/components/MedalBadge';
 import { NowStrip } from '@/components/NowStrip';
 import { Ornament } from '@/components/Ornament';
+import { highlights, TEACHERS } from '@/lib/achievements';
 import { loadScheduleData } from '@/lib/cached-data';
 import { dayFacts } from '@/lib/day';
 import { formatTime, plural, weekdaysTag } from '@/lib/format';
@@ -154,7 +156,34 @@ export default async function About() {
         </div>
       </section>
 
-      <section className={`${s.section} ${s.grey}`} aria-labelledby="more-title">
+      <section className={`${s.section} ${s.grey}`} aria-labelledby="medals-title">
+        <div className={s.wrap}>
+          <h2 id="medals-title" className={s.h2}>
+            Медали учеников
+          </h2>
+          <ul className={s.medals}>
+            {highlights().map(({ student, medal }) => (
+              <li key={student.name}>
+                <p className={s.medalTop}>
+                  <MedalBadge result={medal.result} />
+                  <span>{medal.year}</span>
+                </p>
+                <p className={s.medalName}>{student.name}</p>
+                <p className={s.medalEvent}>
+                  {medal.event}
+                  {medal.detail && `. ${medal.detail}`}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className={s.teacherLine}>
+            {TEACHERS[0].name}, {TEACHERS[0].subject}, — победитель конкурса {TEACHERS[0].award}.
+          </p>
+          <ArrowLink href="/dostizheniya">Все медали и награды</ArrowLink>
+        </div>
+      </section>
+
+      <section className={s.section} aria-labelledby="more-title">
         <div className={s.wrap}>
           <h2 id="more-title" className={s.h2}>
             Ещё на сайте
@@ -174,8 +203,9 @@ export default async function About() {
           </ul>
           <p className={s.sources}>
             Факты о сети — с сайта <a href={LINKS.bil}>bil.edu.kz</a>, название и адрес — с{' '}
-            <a href={LINKS.edupage}>aybilim.edupage.org</a>, учебный день — из расписания звонков на этом сайте, фото —
-            из <a href={PHOTO_CREDIT.href}>галереи лицея на Яндекс Картах</a>, их загрузили посетители. Полное название:{' '}
+            <a href={LINKS.edupage}>kostanaybilim.edupage.org</a>, учебный день — из расписания звонков на этом сайте,
+            фото — из <a href={PHOTO_CREDIT.href}>галереи лицея на Яндекс Картах</a>, их загрузили посетители. Медали и
+            награды — по статьям, ссылки на странице «Достижения». Полное название:{' '}
             <span lang="kk">{LYCEUM.nameKk}</span>. Проверено в декабре 2026 года.
           </p>
         </div>

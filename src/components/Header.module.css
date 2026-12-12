@@ -83,6 +83,27 @@
   font-weight: 600;
 }
 
+/* Six items, the name and the clock fit on one line only from ~1400px.
+   Below that the tabs take a line of their own, like on a phone. */
+@media (max-width: 1399px) {
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: -16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    margin-left: -12px;
+  }
+
+  .tab,
+  .soon {
+    padding-inline: 12px;
+  }
+}
+
 @media (max-width: 720px) {
   .header {
     padding-top: 16px;

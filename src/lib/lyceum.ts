@@ -2,7 +2,7 @@
 // Nothing here is guessed: what the sources do not say is not on the site.
 // See docs/superpowers/specs/2026-12-11-lyceum-pages-design.md.
 
-/** From the footer of aybilim.edupage.org; the same address and phone are listed on bil.edu.kz. */
+/** Address from the footer of kostanaybilim.edupage.org; the same address and phone are listed on bil.edu.kz. */
 export const LYCEUM = {
   nameKk: 'Дарынды балаларға арналған «Білім-инновация» лицей-интернаты',
   /** How bil.edu.kz lists it among the network's lyceums. */
@@ -23,7 +23,7 @@ export const NETWORK = {
 };
 
 export const LINKS = {
-  edupage: 'https://aybilim.edupage.org/',
+  edupage: 'https://kostanaybilim.edupage.org/',
   bil: 'https://bil.edu.kz/',
   exam: 'https://www.bilemtihan.kz/',
   map: `https://2gis.kz/kostanay/search/${encodeURIComponent('Кобыланды батыра 31')}`,

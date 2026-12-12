@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 const ELSEWHERE = [
   {
     href: LINKS.edupage,
-    name: 'aybilim.edupage.org',
-    what: 'расписание уроков, новости и объявления лицея',
+    name: 'kostanaybilim.edupage.org',
+    what: 'EduPage лицея: вход для учеников и родителей, расписание и домашние задания',
   },
   {
     href: LINKS.bil,

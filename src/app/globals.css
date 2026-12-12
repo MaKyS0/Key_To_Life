@@ -21,6 +21,9 @@
   --lunch-past: #ecdcb4;
   --etude: #8eb1dc;
   --etude-past: #d3e1f2;
+  --medal-gold: #d9b45a;
+  --medal-silver: #b7bfcf;
+  --medal-bronze: #b8794a;
   /* After the reference: flat sheets, hairlines instead of soft shadows. */
   --sheet-shadow: 0 0 0 1px var(--line);
   --rule: rgb(24 32 63 / 0.2);

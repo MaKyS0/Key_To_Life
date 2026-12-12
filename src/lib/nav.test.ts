@@ -5,6 +5,7 @@ describe('tabs', () => {
   it('opens with the lyceum page and keeps the clock on its own tab', () => {
     expect(TABS.map((t) => [t.href, t.segment, t.label])).toEqual([
       ['/', null, 'О лицее'],
+      ['/dostizheniya', 'dostizheniya', 'Достижения'],
       ['/chasy', 'chasy', 'Часы'],
       ['/zvonki', 'zvonki', 'Звонки'],
       ['/kontakty', 'kontakty', 'Контакты'],
@@ -24,12 +25,14 @@ describe('footerParts', () => {
   it('shows neither where the shift changes nothing', () => {
     expect(footerParts(null)).toEqual({ legend: false, shift: false });
     expect(footerParts('kontakty')).toEqual({ legend: false, shift: false });
+    expect(footerParts('dostizheniya')).toEqual({ legend: false, shift: false });
   });
 });
 
 describe('moreLinks', () => {
   it('lists the other pages from the front page, each with what is on it', () => {
     expect(moreLinks(null).map((l) => [l.href, l.label, l.what])).toEqual([
+      ['/dostizheniya', 'Достижения', 'Медали учеников на олимпиадах и награды учителей'],
       ['/chasy', 'Часы', 'Что идёт сейчас и сколько до звонка'],
       ['/zvonki', 'Звонки', 'Звонки, перемены, обед в две смены и ближайшие праздники'],
       ['/kontakty', 'Контакты', 'Адрес, телефон и где ещё узнать о лицее'],

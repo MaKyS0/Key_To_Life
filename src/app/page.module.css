@@ -279,10 +279,55 @@
   margin-top: 32px;
 }
 
+/* Three medals from the achievements page: what, who, where; hairlines on top. */
+.medals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.medals li {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.medalTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.medalName {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+}
+
+.medalEvent {
+  max-width: 40ch;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.teacherLine {
+  max-width: 68ch;
+  margin-top: 36px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
 /* Other pages: a name, what is there, an arrow; a hairline on top. */
 .more {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 32px;
   margin-top: 40px;
   list-style: none;
@@ -405,13 +450,20 @@
   background: rgb(255 255 255 / 0.06);
 }
 
+@media (max-width: 1100px) {
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .panelRow,
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .more {
+  .more,
+  .medals {
     grid-template-columns: minmax(0, 1fr);
   }
 
